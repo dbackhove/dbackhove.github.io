@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toki einrichten</title>
+<meta name="description" content="Toki zieht ein: M5Stick, Homebrew, koppeln. / Set up Toki, the desk pet for Claude Code.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/i-heart.png">
+<style>
+@font-face { font-family: "Pixelify Sans"; font-weight: 500; font-display: swap; src: url(fonts/pixelify-sans-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-display: swap; src: url(fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2"); }
+
+/* The device's palette. Digits never in Pixelify Sans: its 2 and Z look alike. */
+:root {
+  color-scheme: dark;
+  --chalk: #E8E4DA; --soft: #B9BDC4; --canary: #F7E36B; --ink: #22304F; --amber: #F2A93B;
+  --violet: #A88BE0; --frame: #2B2F37;
+  --pixel: "Pixelify Sans", "Courier New", monospace;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #000; color: var(--chalk); font: 17px/1.5 "IBM Plex Sans", system-ui, sans-serif; }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+p { text-wrap: pretty; }
+img { display: block; image-rendering: pixelated; }
+a { color: var(--canary); }
+a:hover { color: var(--amber); }
+button { min-height: 44px; border: 0; border-radius: 4px; font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+code, dt { font-family: var(--mono); color: var(--canary); }
+code { font-size: .9em; overflow-wrap: anywhere; }
+
+/* One <main> per language; without JavaScript the German one shows. */
+html[lang="de"] main[lang="en"], html[lang="en"] main[lang="de"] { display: none; }
+html:not(.has-js) .js { display: none; }
+
+.top, main { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+.top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding-top: 16px; }
+.top > span { font: 500 24px var(--pixel); }
+.top button { min-width: 44px; background: none; color: #9AA3B0; }
+.top button[aria-pressed="true"] { color: var(--canary); font-weight: 600; }
+
+main { padding-top: 28px; padding-bottom: 56px; }
+section { display: flex; flex-direction: column; gap: 28px; }
+section + section { margin-top: 64px; }
+.story { gap: 48px; }
+h1, h2, .px { font-family: var(--pixel); font-weight: 500; }
+h1 { font-size: 42px; line-height: 1.05; }
+h2 { font-size: 34px; line-height: 1.1; }
+h3 { font-size: 19px; line-height: 1.4; font-weight: 600; }
+h3.px { font-size: 25px; line-height: 1.2; font-weight: 500; color: var(--amber); }
+.soft, dd, .help p { color: var(--soft); }
+
+.row { display: flex; flex-flow: row wrap; align-items: center; gap: 32px 48px; }
+.text { flex: 1 1 270px; display: flex; flex-direction: column; gap: 10px; }
+.hero .text { flex-basis: 320px; gap: 16px; }
+.box { flex: 1 1 270px; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.box div { position: relative; width: 306px; max-width: 100%; height: 104px; margin-top: -34px; display: flex; align-items: center; justify-content: center; background: #B98452; border-top: 9px solid #8F6238; color: #3A2410; font: 500 22px var(--pixel); transform: rotate(-2deg); }
+.cta { align-self: flex-start; display: flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 4px; background: var(--canary); color: var(--ink); font-weight: 600; text-decoration: none; }
+.cta:hover { background: var(--amber); color: var(--ink); }
+
+.slip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 18px; border-radius: 4px; background: var(--canary); color: var(--ink); }
+.slip strong { display: block; font: 600 17px/1.5 var(--mono); overflow-wrap: anywhere; }
+.slip button { padding: 0 18px; background: var(--ink); color: var(--canary); font-weight: 600; }
+
+ol { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+ol li { display: flex; gap: 16px; }
+ol li > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.num { flex: none; width: 34px; font: 600 34px/1 var(--mono); color: var(--amber); }
+.cmd { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; padding: 4px 4px 4px 14px; border-radius: 6px; background: #1A1D23; }
+.cmd code { flex: 1 1 155px; padding: 8px 0; font-size: 14px; }
+.cmd button { margin-left: auto; padding: 0 12px; background: var(--frame); color: var(--chalk); font-size: 14px; }
+
+.shot { width: 160px; height: auto; border: 7px solid var(--frame); border-radius: 14px; }
+.shots { flex: 0 1 342px; display: flex; justify-content: center; gap: 14px; }
+.shots .shot:not(:only-child) { width: min(154px, calc(50% - 7px)); }
+.paired { flex: 1 1 200px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; }
+.stamp { padding: 6px 10px; border: 3px solid var(--violet); border-radius: 4px; color: var(--violet); font: 600 17px/1.3 var(--mono); letter-spacing: -.03em; transform: rotate(-8deg); }
+
+.xp { display: flex; flex-direction: column; gap: 18px; padding: 24px 0; border: solid #3A3F47; border-width: 1px 0; }
+.xp ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.xp li { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 14px; line-height: 1.3; }
+.xp b { font: 600 14px/1.3 var(--mono); letter-spacing: -.03em; color: var(--amber); }
+.xp .stamp { align-self: center; text-align: center; transform: rotate(-2deg); }
+.xp p { text-align: center; font-size: 14px; color: var(--soft); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 36px 40px; }
+.help { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px 48px; }
+.help h3 { font-size: 17px; }
+dl { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+dt { font-size: 15px; }
+@media (max-width: 359px) { .xp li { font-size: 13px; } .xp b { font-size: 12px; } h1 { font-size: 36px; } .slip strong, .xp .stamp { font-size: 15px; } }
+</style>
+<script>
+// Before the first paint: the saved choice, else German for German browsers, else English.
+(() => {
+  let saved = null;
+  try { saved = localStorage.getItem('toki-lang'); } catch {}
+  const root = document.documentElement;
+  root.lang = saved === 'de' || saved === 'en' ? saved : /^de\b/i.test(navigator.language) ? 'de' : 'en';
+  root.classList.add('has-js');
+})();
+</script>
+</head>
+<body>
+<header class="top">
+  <span>toki</span>
+  <div class="js">
+    <button type="button" data-lang="de" aria-label="Deutsch">DE</button>
+    <button type="button" data-lang="en" aria-label="English">EN</button>
+  </div>
+</header>
+
+<main lang="de">
+  <section class="row hero">
+    <div class="box">
+      <img src="img/capy.png" width="270" height="120" alt="Ein Capybara mit Mandarine auf dem Kopf schaut aus einem Karton">
+      <div aria-hidden="true">Vorsicht, lebt!</div>
+    </div>
+    <div class="text">
+      <h1>Neben deiner Tastatur wackelt ein Karton.</h1>
+      <p>Irgendetwas darin will bei dir einziehen. Es ist dein persönlicher Toki. Er wohnt in dem kleinen M5Stick in deiner Hand und passt mit dir auf Claude Code auf. Wie er heißt, bestimmst du.</p>
+      <a class="cta" href="#einrichten">Toki einziehen lassen</a>
+    </div>
+  </section>
+
+  <section id="einrichten">
+    <h2>Einzug in vier Schritten</h2>
+    <div class="slip">
+      <p>Gerade am Handy? Öffne die Seite am Mac: <strong>dbackhove.github.io/toki</strong></p>
+      <button type="button" class="js" data-send aria-live="polite">An den Mac schicken</button>
+    </div>
+    <p class="soft">Du brauchst einen Mac mit Claude Code und <a href="https://brew.sh">Homebrew</a>.</p>
+    <div class="row">
+      <ol>
+        <li><span class="num" aria-hidden="true">1</span><div>
+          <h3>M5Stick ins WLAN bringen</h3>
+          <p>Der M5Stick ist noch in Arbeit. Hier steht bald, wie er in dein WLAN kommt.</p>
+        </div></li>
+        <li><span class="num" aria-hidden="true">2</span><div>
+          <h3>Toki am Mac installieren</h3>
+          <div class="cmd"><code>brew install dbackhove/tap/toki</code><button type="button" class="js" data-copy aria-live="polite">Kopieren</button></div>
+        </div></li>
+        <li><span class="num" aria-hidden="true">3</span><div>
+          <h3>Dein Tier aussuchen</h3>
+          <div class="cmd"><code>toki setup</code><button type="button" class="js" data-copy aria-live="polite">Kopieren</button></div><p>21 Tiere stehen zur Wahl. Such dir eins aus und gib ihm einen Namen.</p>
+        </div></li>
+        <li><span class="num" aria-hidden="true">4</span><div>
+          <h3>Code abtippen</h3>
+          <p>Der M5Stick zeigt sechs Ziffern. Tipp sie am Mac ein, dann stellt sich dein Tier vor.</p>
+        </div></li>
+      </ol>
+      <div class="paired">
+        <img class="shot" src="img/pair-de.png" width="405" height="720" alt="Der M5Stick zeigt den Kopplungscode 482 913" loading="lazy">
+        <span class="stamp">EINGEZOGEN</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="story">
+    <h2>Und was macht Toki den ganzen Tag?</h2>
+    <article class="row">
+      <div class="text">
+        <h3 class="px">Er schaut Claude über die Schulter</h3>
+        <p>Auf den Bildern heißt Toki Mochi, deiner bekommt seinen eigenen Namen. Claude arbeitet, Toki klappt seinen Laptop auf und tut sehr beschäftigt. Unten auf dem Display siehst du, woran Claude sitzt und ob jemand auf dich wartet.</p>
+      </div>
+      <div class="shots">
+        <img class="shot" src="img/work-de.png" width="405" height="720" alt="Mochi, ein Capybara, sitzt am Laptop, darunter steht: Claude arbeitet" loading="lazy">
+      </div>
+    </article>
+    <article class="row">
+      <div class="text">
+        <h3 class="px">Er bringt dir die Zettel</h3>
+        <p>Will Claude etwas tun, das deine Erlaubnis braucht, kommt Toki mit einem gelben Zettel angelaufen.</p>
+        <p><strong>A</strong> erlaubt, <strong>B</strong> lehnt ab. Stempel drauf, weiter geht’s. Toki ist dir nie böse, egal wie du entscheidest.</p>
+      </div>
+      <div class="shots">
+        <img class="shot" src="img/slip-de.png" width="405" height="720" alt="Gelber Zettel mit einem Befehl, A erlauben, B ablehnen" loading="lazy">
+        <img class="shot" src="img/allowed-de.png" width="405" height="720" alt="Derselbe Zettel mit dem Stempel Erlaubt" loading="lazy">
+      </div>
+    </article>
+    <article class="row">
+      <div class="text">
+        <h3 class="px">Er lebt von eurem Fleiß</h3>
+        <p>Toki frisst Tokens, daher der Name. Jedes Mal, wenn Claude für dich schreibt, fallen welche ab und landen in seinem Napf. Dazu mag er Kaffee, Pausen und Streicheleinheiten. Und ja, auch Toki muss mal.</p>
+        <p>In Claude Code: <code>/toki coffee</code>, <code>/toki pet</code> oder <code>/toki loo</code>. Krank wird er nie, und weglaufen tut er auch nicht.</p>
+      </div>
+      <div class="shots">
+        <img class="shot" src="img/coffee-de.png" width="405" height="720" alt="Mochi freut sich über Kaffee Nummer 2" loading="lazy">
+        <img class="shot" src="img/loo-de.png" width="405" height="720" alt="Eine geschlossene Tür, darunter: Bin kurz weg. Klo-Pause!" loading="lazy">
+      </div>
+    </article>
+    <article class="row">
+      <div class="text">
+        <h3 class="px">Er passt auch auf dich auf</h3>
+        <p>Kaffee, Klo, Mittag, Pause: Was Toki guttut, tut auch seinem Herrchen oder Frauchen gut. Darum geht die Abmachung so: Kümmerst du dich um ihn, stehst du selbst kurz auf.</p>
+        <p>Seine Tagesrunde zeigt, was heute noch fehlt. So sorgt ein kleines Tier dafür, dass ein großer Mensch regelmäßig Pause macht.</p>
+      </div>
+      <div class="shots">
+        <img class="shot" src="img/today-de.png" width="405" height="720" alt="Die Seite Heute mit voller Tagesrunde, 5 von 5, und vier Tagen in Folge" loading="lazy">
+      </div>
+    </article>
+    <article class="row">
+      <div class="text">
+        <h3 class="px">Er macht Karriere</h3>
+        <p>Jeder Toki fängt als Praktikant an. Tokens und Kümmern bringen XP, XP bringen Level. Mit der Zeit sammelt er Stempel und Titel, zum Beispiel „Works-on-my-machine-Beauftragter“. Ganz oben wartet der Chefsessel.</p>
+      </div>
+      <div class="shots">
+        <img class="shot" src="img/card-de.png" width="405" height="720" alt="Ausweis der Ente Mochi mit Level und Titel" loading="lazy">
+      </div>
+    </article>
+    <article class="row">
+      <div class="text">
+        <h3 class="px">Und abends ist Schluss</h3>
+        <p><code>/toki eod</code> heißt Feierabend. Toki zählt kurz zusammen, was ihr geschafft habt, und macht die Augen zu. Du bitte auch.</p>
+      </div>
+      <div class="shots">
+        <img class="shot" src="img/eod-de.png" width="405" height="720" alt="Mochi schläft, darunter die Bilanz des Tages" loading="lazy">
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <h2>Alles, was Toki versteht</h2>
+    <p>Schreib die Befehle in Claude Code, immer ganz am Anfang der Eingabe. Toki antwortet selbst, das kostet dich fast nie Tokens.</p>
+    <div class="xp">
+      <h3 class="px">Kümmern bringt XP</h3>
+      <ul>
+        <li><img src="img/i-coffee.png" width="48" height="48" alt="" loading="lazy"><span>Kaffee</span><b>+2.000</b></li>
+        <li><img src="img/i-loo.png" width="48" height="48" alt="" loading="lazy"><span>Klo</span><b>+2.000</b></li>
+        <li><img src="img/i-heart.png" width="48" height="48" alt="" loading="lazy"><span>Kraulen</span><b>+2.000</b></li>
+        <li><img src="img/i-break.png" width="48" height="48" alt="" loading="lazy"><span>Pause</span><b>+2.000</b></li>
+        <li><img src="img/i-lunch.png" width="48" height="48" alt="" loading="lazy"><span>Mittag</span><b>+2.000</b></li>
+      </ul>
+      <strong class="stamp">Alle 5 am Tag: +10.000 XP</strong>
+      <p>Zählt einmal am Tag, Kaffee dreimal.</p>
+    </div>
+    <div class="grid">
+      <div>
+        <h3 class="px">Kümmern</h3>
+        <dl>
+          <div><dt>/toki coffee</dt><dd>Kaffee für euch beide</dd></div>
+          <div><dt>/toki loo</dt><dd>Klo-Pause</dd></div>
+          <div><dt>/toki pet</dt><dd>Toki streicheln</dd></div>
+          <div><dt>/toki break</dt><dd>Pause machen</dd></div>
+          <div><dt>/toki lunch</dt><dd>Mittagessen</dd></div>
+          <div><dt>/toki eod</dt><dd>Feierabend, mit Bilanz des Tages und 2.000 XP</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3 class="px">Nachsehen</h3>
+        <dl>
+          <div><dt>/toki</dt><dd>Wie geht es Toki gerade?</dd></div>
+          <div><dt>/toki week</dt><dd>Wochenbericht</dd></div>
+          <div><dt>/toki month</dt><dd>Monatsbericht</dd></div>
+          <div><dt>/toki review</dt><dd>Dein Arbeitszeugnis vom Monatsende</dd></div>
+          <div><dt>/toki review --new</dt><dd>Das Zeugnis einmal neu schreiben lassen. Das macht Claude und kostet ein paar Tokens.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3 class="px">Einstellen</h3>
+        <dl>
+          <div><dt>/toki name Mochi</dt><dd>Toki umbenennen</dd></div>
+          <div><dt>/toki owner Alex</dt><dd>Sagen, wem Toki gehört</dd></div>
+          <div><dt>/toki species cat</dt><dd>Ein anderes Tier werden</dd></div>
+          <div><dt>/toki language en</dt><dd>Sprache wechseln, de oder en</dd></div>
+          <div><dt>/toki claude off</dt><dd>Claude erfährt nichts mehr von Toki, zurück mit on</dd></div>
+          <div><dt>/toki off</dt><dd>Toki schlafen legen, wecken mit /toki on</dd></div>
+          <div><dt>/toki forget</dt><dd>Statistik, Serie und Verlauf löschen. Level und Stempel bleiben. Zur Sicherheit zweimal eingeben.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Es hakt?</h2>
+    <div class="grid help">
+      <div><h3>Der M5Stick findet den Mac nicht</h3><p>Sind beide im selben WLAN? <code>toki status</code> zeigt, ob Toki am Mac läuft.</p></div>
+      <div><h3>Den Code verpasst</h3><p><code>toki pair</code> fragt noch einmal danach.</p></div>
+      <div><h3>Nichts rührt sich</h3><p><code>brew services restart toki</code> weckt Toki am Mac auf.</p></div>
+      <div><h3>Neue Version</h3><p><code>brew upgrade toki</code></p></div>
+      <div><h3>Was Toki mitliest</h3><p>Aus den Protokollen von Claude Code nur Zähler, keine Prompts. Damit der Zettel etwas zeigt, schickt der Mac auch Projektnamen, Fragen und Befehle an den M5Stick, direkt über dein WLAN und unverschlüsselt.</p></div>
+      <div><h3>Toki zieht aus</h3><p>Nacheinander: <code>toki uninstall-hooks</code>, <code>brew services stop toki</code>, <code>brew uninstall toki</code>.</p></div>
+    </div>
+  </section>
+</main>
+
+<main lang="en">
+  <section class="row hero">
+    <div class="box">
+      <img src="img/capy.png" width="270" height="120" alt="A capybara with a tangerine on its head peeks out of a box">
+      <div aria-hidden="true">Careful, it’s alive!</div>
+    </div>
+    <div class="text">
+      <h1>A box is wobbling next to your keyboard.</h1>
+      <p>Something inside wants to move in with you. It’s your very own Toki. He lives in the little M5Stick in your hand and keeps an eye on Claude Code with you. What he’s called is up to you.</p>
+      <a class="cta" href="#setup">Let Toki move in</a>
+    </div>
+  </section>
+
+  <section id="setup">
+    <h2>Moving in, in four steps</h2>
+    <div class="slip">
+      <p>On your phone? Open this page on your Mac: <strong>dbackhove.github.io/toki</strong></p>
+      <button type="button" class="js" data-send aria-live="polite">Send to my Mac</button>
+    </div>
+    <p class="soft">You need a Mac with Claude Code and <a href="https://brew.sh">Homebrew</a>.</p>
+    <div class="row">
+      <ol>
+        <li><span class="num" aria-hidden="true">1</span><div>
+          <h3>Get the M5Stick on Wi-Fi</h3>
+          <p>The M5Stick is still in the works. How to get it on your Wi-Fi will be here soon.</p>
+        </div></li>
+        <li><span class="num" aria-hidden="true">2</span><div>
+          <h3>Install Toki on your Mac</h3>
+          <div class="cmd"><code>brew install dbackhove/tap/toki</code><button type="button" class="js" data-copy aria-live="polite">Copy</button></div>
+        </div></li>
+        <li><span class="num" aria-hidden="true">3</span><div>
+          <h3>Pick your pet</h3>
+          <div class="cmd"><code>toki setup</code><button type="button" class="js" data-copy aria-live="polite">Copy</button></div><p>There are 21 animals to choose from. Pick one and give it a name.</p>
+        </div></li>
+        <li><span class="num" aria-hidden="true">4</span><div>
+          <h3>Type in the code</h3>
+          <p>The M5Stick shows six digits. Type them in on your Mac and your pet says hello.</p>
+        </div></li>
+      </ol>
+      <div class="paired">
+        <img class="shot" src="img/pair-en.png" width="405" height="720" alt="The M5Stick shows the pairing code 482 913" loading="lazy">
+        <span class="stamp">MOVED IN</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="story">
+    <h2>So what does Toki do all day?</h2>
+    <article class="row">
+      <div class="text">
+        <h3 class="px">He looks over Claude’s shoulder</h3>
+        <p>In these pictures Toki is called Mochi; yours gets a name of his own. While Claude works, Toki opens his laptop and looks terribly busy. The bottom of the screen shows what Claude is working on and whether anyone is waiting for you.</p>
+      </div>
+      <div class="shots">
+        <img class="shot" src="img/work-en.png" width="405" height="720" alt="Mochi, a capybara, sits at a laptop; below it says: Claude is working" loading="lazy">
+      </div>
+    </article>
+    <article class="row">
+      <div class="text">
+        <h3 class="px">He brings you the slips</h3>
+        <p>When Claude wants to do something that needs your permission, Toki comes running with a yellow slip.</p>
+        <p><strong>A</strong> allows, <strong>B</strong> denies. Stamp it and on you go. Toki never holds it against you, whatever you decide.</p>
+      </div>
+      <div class="shots">
+        <img class="shot" src="img/slip-en.png" width="405" height="720" alt="Yellow slip with a command, A allow, B deny" loading="lazy">
+        <img class="shot" src="img/allowed-en.png" width="405" height="720" alt="The same slip with the stamp Approved" loading="lazy">
+      </div>
+    </article>
+    <article class="row">
+      <div class="text">
+        <h3 class="px">He lives off your hard work</h3>
+        <p>Toki eats tokens, hence the name. Every time Claude writes for you, a few drop into his bowl. He also likes coffee, breaks and being petted. And yes, even Toki has to go sometimes.</p>
+        <p>In Claude Code: <code>/toki coffee</code>, <code>/toki pet</code> or <code>/toki loo</code>. He never gets ill, and he never runs away.</p>
+      </div>
+      <div class="shots">
+        <img class="shot" src="img/coffee-en.png" width="405" height="720" alt="Mochi is happy about coffee number 2" loading="lazy">
+        <img class="shot" src="img/loo-en.png" width="405" height="720" alt="A closed door; below it says: Back in a bit. Loo break!" loading="lazy">
+      </div>
+    </article>
+    <article class="row">
+      <div class="text">
+        <h3 class="px">He looks after you, too</h3>
+        <p>Coffee, loo, lunch, a break: what’s good for Toki is good for his human. So here’s the deal: whenever you look after him, you get up for a moment too.</p>
+        <p>His daily round shows what’s still missing today. That’s how a small animal gets a big human to take regular breaks.</p>
+      </div>
+      <div class="shots">
+        <img class="shot" src="img/today-en.png" width="405" height="720" alt="The Today page with a full daily round, 5 of 5, and four days in a row" loading="lazy">
+      </div>
+    </article>
+    <article class="row">
+      <div class="text">
+        <h3 class="px">He climbs the ladder</h3>
+        <p>Every Toki starts as an intern. Tokens and care earn XP, and XP earns levels. Over time he collects stamps and titles such as “Works-on-my-Machine Officer”. The corner office is waiting at the top.</p>
+      </div>
+      <div class="shots">
+        <img class="shot" src="img/card-en.png" width="405" height="720" alt="Pet ID of Mochi the duck with level and title" loading="lazy">
+      </div>
+    </article>
+    <article class="row">
+      <div class="text">
+        <h3 class="px">And then it’s home time</h3>
+        <p><code>/toki eod</code> means end of day. Toki adds up what the two of you got done and closes his eyes. You should, too.</p>
+      </div>
+      <div class="shots">
+        <img class="shot" src="img/eod-en.png" width="405" height="720" alt="Mochi is asleep; below is the summary of the day" loading="lazy">
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <h2>Everything Toki understands</h2>
+    <p>Type these in Claude Code, always at the very start of your message. Toki answers himself, so it hardly ever costs you tokens.</p>
+    <div class="xp">
+      <h3 class="px">Care earns XP</h3>
+      <ul>
+        <li><img src="img/i-coffee.png" width="48" height="48" alt="" loading="lazy"><span>Coffee</span><b>+2,000</b></li>
+        <li><img src="img/i-loo.png" width="48" height="48" alt="" loading="lazy"><span>Loo</span><b>+2,000</b></li>
+        <li><img src="img/i-heart.png" width="48" height="48" alt="" loading="lazy"><span>Petting</span><b>+2,000</b></li>
+        <li><img src="img/i-break.png" width="48" height="48" alt="" loading="lazy"><span>Break</span><b>+2,000</b></li>
+        <li><img src="img/i-lunch.png" width="48" height="48" alt="" loading="lazy"><span>Lunch</span><b>+2,000</b></li>
+      </ul>
+      <strong class="stamp">All 5 in a day: +10,000 XP</strong>
+      <p>Counts once a day, coffee three times.</p>
+    </div>
+    <div class="grid">
+      <div>
+        <h3 class="px">Care</h3>
+        <dl>
+          <div><dt>/toki coffee</dt><dd>Coffee for you both</dd></div>
+          <div><dt>/toki loo</dt><dd>Loo break</dd></div>
+          <div><dt>/toki pet</dt><dd>Pet Toki</dd></div>
+          <div><dt>/toki break</dt><dd>Take a break</dd></div>
+          <div><dt>/toki lunch</dt><dd>Lunch</dd></div>
+          <div><dt>/toki eod</dt><dd>End of day, with a summary and 2,000 XP</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3 class="px">Check in</h3>
+        <dl>
+          <div><dt>/toki</dt><dd>How is Toki doing?</dd></div>
+          <div><dt>/toki week</dt><dd>Weekly report</dd></div>
+          <div><dt>/toki month</dt><dd>Monthly report</dd></div>
+          <div><dt>/toki review</dt><dd>Your performance review from the end of the month</dd></div>
+          <div><dt>/toki review --new</dt><dd>Have the review rewritten, once. Claude does that, for a few tokens.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3 class="px">Settings</h3>
+        <dl>
+          <div><dt>/toki name Mochi</dt><dd>Rename Toki</dd></div>
+          <div><dt>/toki owner Alex</dt><dd>Say who Toki belongs to</dd></div>
+          <div><dt>/toki species cat</dt><dd>Become a different animal</dd></div>
+          <div><dt>/toki language en</dt><dd>Switch language, de or en</dd></div>
+          <div><dt>/toki claude off</dt><dd>Claude no longer hears about Toki; on brings it back</dd></div>
+          <div><dt>/toki off</dt><dd>Put Toki to sleep; wake him with /toki on</dd></div>
+          <div><dt>/toki forget</dt><dd>Delete statistics, streak and history. Level and stamps stay. Enter it twice, to be safe.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Stuck?</h2>
+    <div class="grid help">
+      <div><h3>The M5Stick can’t find the Mac</h3><p>Are both on the same Wi-Fi? <code>toki status</code> shows whether Toki is running on your Mac.</p></div>
+      <div><h3>Missed the code</h3><p><code>toki pair</code> asks for it again.</p></div>
+      <div><h3>Nothing happens</h3><p><code>brew services restart toki</code> wakes Toki up on your Mac.</p></div>
+      <div><h3>New version</h3><p><code>brew upgrade toki</code></p></div>
+      <div><h3>What Toki reads</h3><p>Only counters from Claude Code’s logs, no prompts. To fill in the slips, your Mac also sends project names, questions and commands to the M5Stick, directly over your Wi-Fi and unencrypted.</p></div>
+      <div><h3>Toki moves out</h3><p>One after the other: <code>toki uninstall-hooks</code>, <code>brew services stop toki</code>, <code>brew uninstall toki</code>.</p></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const TEXT = {
+    de: { title: 'Toki einrichten', copied: 'Kopiert', selected: 'Markiert' },
+    en: { title: 'Set up Toki', copied: 'Copied', selected: 'Selected' },
+  };
+  const switches = document.querySelectorAll('[data-lang]');
+
+  function show(lang) {
+    root.lang = lang;
+    document.title = TEXT[lang].title;
+    for (const b of switches) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  }
+  for (const b of switches) {
+    b.addEventListener('click', () => {
+      show(b.dataset.lang);
+      try { localStorage.setItem('toki-lang', b.dataset.lang); } catch {}
+    });
+  }
+  show(root.lang);
+
+  // The button says for 2 s what happened.
+  function flash(button, text) {
+    button.dataset.label ??= button.textContent;
+    button.textContent = text;
+    clearTimeout(button.timer);
+    button.timer = setTimeout(() => { button.textContent = button.dataset.label; }, 2000);
+  }
+  // Copies text; without clipboard access it selects source, ready for a manual copy.
+  async function copy(button, text, source) {
+    try {
+      await navigator.clipboard.writeText(text);
+      flash(button, TEXT[root.lang].copied);
+    } catch {
+      getSelection().selectAllChildren(source);
+      flash(button, TEXT[root.lang].selected);
+    }
+  }
+
+  for (const b of document.querySelectorAll('[data-copy]')) {
+    const code = b.parentElement.querySelector('code');
+    b.addEventListener('click', () => copy(b, code.textContent, code));
+  }
+  for (const b of document.querySelectorAll('[data-send]')) {
+    const address = b.parentElement.querySelector('strong');
+    b.addEventListener('click', async () => {
+      const url = 'https://' + address.textContent;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, url });
+          return;
+        } catch (e) {
+          if (e.name === 'AbortError') return;  // closed the share sheet
+        }
+      }
+      copy(b, url, address);
+    });
+  }
+})();
+</script>
+</body>
+</html>
