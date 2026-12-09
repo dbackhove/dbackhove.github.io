@@ -131,28 +131,29 @@ dt { font-size: 15px; }
   </section>
 
   <section id="einrichten">
-    <h2>Einzug in vier Schritten</h2>
+    <h2>Einzug in drei Schritten</h2>
     <div class="slip">
       <p>Gerade am Handy? Öffne die Seite am Mac: <strong>dbackhove.github.io/toki</strong></p>
       <button type="button" class="js" data-send aria-live="polite">An den Mac schicken</button>
     </div>
     <p class="soft">Du brauchst einen Mac mit Claude Code und <a href="https://brew.sh">Homebrew</a>.</p>
+    <p>Oben auf dem M5Stick steht, bei welchem Schritt du bist.</p>
     <div class="row">
       <ol>
         <li><span class="num" aria-hidden="true">1</span><div>
-          <h3>M5Stick ins WLAN bringen</h3>
-          <p>Der M5Stick ist noch in Arbeit. Hier steht bald, wie er in dein WLAN kommt.</p>
+          <h3>WLAN: M5Stick verbinden</h3>
+          <p>Steck den M5Stick an, drück die große Taste und scann den Code mit der Handy-Kamera. Auf dem Handy geht eine Seite auf: Wähl das WLAN, in dem auch dein Mac ist.</p>
+          <p>Zeigt der M5Stick schon „2 von 3“? Dann ist das erledigt.</p>
         </div></li>
         <li><span class="num" aria-hidden="true">2</span><div>
-          <h3>Toki am Mac installieren</h3>
+          <h3>Mac: Toki installieren</h3>
+          <p>Öffne am Mac das Terminal und gib nacheinander ein:</p>
           <div class="cmd"><code>brew install dbackhove/tap/toki</code><button type="button" class="js" data-copy aria-live="polite">Kopieren</button></div>
+          <div class="cmd"><code>toki setup</code><button type="button" class="js" data-copy aria-live="polite">Kopieren</button></div>
+          <p>Dann suchst du dir eins von 21 Tieren aus und gibst ihm einen Namen.</p>
         </div></li>
         <li><span class="num" aria-hidden="true">3</span><div>
-          <h3>Dein Tier aussuchen</h3>
-          <div class="cmd"><code>toki setup</code><button type="button" class="js" data-copy aria-live="polite">Kopieren</button></div><p>21 Tiere stehen zur Wahl. Such dir eins aus und gib ihm einen Namen.</p>
-        </div></li>
-        <li><span class="num" aria-hidden="true">4</span><div>
-          <h3>Code abtippen</h3>
+          <h3>Code: abtippen</h3>
           <p>Der M5Stick zeigt sechs Ziffern. Tipp sie am Mac ein, dann stellt sich dein Tier vor.</p>
         </div></li>
       </ol>
@@ -281,7 +282,7 @@ dt { font-size: 15px; }
   <section>
     <h2>Es hakt?</h2>
     <div class="grid help">
-      <div><h3>Der M5Stick findet den Mac nicht</h3><p>Sind beide im selben WLAN? <code>toki status</code> zeigt, ob Toki am Mac läuft.</p></div>
+      <div><h3>Der M5Stick findet den Mac nicht</h3><p>Sind beide im selben WLAN? Wenn nicht: große Taste lang drücken, dann „WLAN zurücksetzen“ mit der großen Taste wählen und mit der Seitentaste bestätigen. <code>toki status</code> zeigt, ob Toki am Mac läuft.</p></div>
       <div><h3>Den Code verpasst</h3><p><code>toki pair</code> fragt noch einmal danach.</p></div>
       <div><h3>Nichts rührt sich</h3><p><code>brew services restart toki</code> weckt Toki am Mac auf.</p></div>
       <div><h3>Neue Version</h3><p><code>brew upgrade toki</code></p></div>
@@ -305,28 +306,29 @@ dt { font-size: 15px; }
   </section>
 
   <section id="setup">
-    <h2>Moving in, in four steps</h2>
+    <h2>Moving in, in three steps</h2>
     <div class="slip">
       <p>On your phone? Open this page on your Mac: <strong>dbackhove.github.io/toki</strong></p>
       <button type="button" class="js" data-send aria-live="polite">Send to my Mac</button>
     </div>
     <p class="soft">You need a Mac with Claude Code and <a href="https://brew.sh">Homebrew</a>.</p>
+    <p>The top of the M5Stick shows which step you’re on.</p>
     <div class="row">
       <ol>
         <li><span class="num" aria-hidden="true">1</span><div>
-          <h3>Get the M5Stick on Wi-Fi</h3>
-          <p>The M5Stick is still in the works. How to get it on your Wi-Fi will be here soon.</p>
+          <h3>Wi-Fi: connect the M5Stick</h3>
+          <p>Plug in the M5Stick, press the big button and scan the code with your phone camera. A page opens on your phone: pick the Wi-Fi your Mac is on.</p>
+          <p>Does the M5Stick already say “2 of 3”? Then this step is done.</p>
         </div></li>
         <li><span class="num" aria-hidden="true">2</span><div>
-          <h3>Install Toki on your Mac</h3>
+          <h3>Mac: install Toki</h3>
+          <p>Open Terminal on your Mac and enter one after the other:</p>
           <div class="cmd"><code>brew install dbackhove/tap/toki</code><button type="button" class="js" data-copy aria-live="polite">Copy</button></div>
+          <div class="cmd"><code>toki setup</code><button type="button" class="js" data-copy aria-live="polite">Copy</button></div>
+          <p>Then pick one of 21 animals and give it a name.</p>
         </div></li>
         <li><span class="num" aria-hidden="true">3</span><div>
-          <h3>Pick your pet</h3>
-          <div class="cmd"><code>toki setup</code><button type="button" class="js" data-copy aria-live="polite">Copy</button></div><p>There are 21 animals to choose from. Pick one and give it a name.</p>
-        </div></li>
-        <li><span class="num" aria-hidden="true">4</span><div>
-          <h3>Type in the code</h3>
+          <h3>Code: type it in</h3>
           <p>The M5Stick shows six digits. Type them in on your Mac and your pet says hello.</p>
         </div></li>
       </ol>
@@ -455,7 +457,7 @@ dt { font-size: 15px; }
   <section>
     <h2>Stuck?</h2>
     <div class="grid help">
-      <div><h3>The M5Stick can’t find the Mac</h3><p>Are both on the same Wi-Fi? <code>toki status</code> shows whether Toki is running on your Mac.</p></div>
+      <div><h3>The M5Stick can’t find the Mac</h3><p>Are both on the same Wi-Fi? If not: hold the big button, choose “Reset Wi-Fi” with the big button and confirm with the side button. <code>toki status</code> shows whether Toki is running on your Mac.</p></div>
       <div><h3>Missed the code</h3><p><code>toki pair</code> asks for it again.</p></div>
       <div><h3>Nothing happens</h3><p><code>brew services restart toki</code> wakes Toki up on your Mac.</p></div>
       <div><h3>New version</h3><p><code>brew upgrade toki</code></p></div>
