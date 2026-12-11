@@ -189,12 +189,24 @@ dt { font-size: 15px; }
     <article class="row">
       <div class="text">
         <h3 class="px">Er lebt von eurem Fleiß</h3>
-        <p>Toki frisst Tokens, daher der Name. Jedes Mal, wenn Claude für dich schreibt, fallen welche ab und landen in seinem Napf. Dazu mag er Kaffee, Pausen und Streicheleinheiten. Und ja, auch Toki muss mal.</p>
+        <p>Toki frisst Tokens, daher der Name. Jedes Mal, wenn Claude für dich schreibt, fallen welche ab und landen in seinem Napf, und was ihr schafft, wächst zu seinem Futterberg. Dazu mag er Kaffee, Pausen und Streicheleinheiten. Und ja, auch Toki muss mal.</p>
         <p>In Claude Code: <code>/toki coffee</code>, <code>/toki pet</code> oder <code>/toki wc</code>. Krank wird er nie, und weglaufen tut er auch nicht.</p>
       </div>
       <div class="shots">
         <img class="shot" src="img/coffee-de.png" width="405" height="720" alt="Mochi freut sich über Kaffee Nummer 2" loading="lazy">
         <img class="shot" src="img/loo-de.png" width="405" height="720" alt="Eine geschlossene Tür, darunter: Bin kurz weg. Klo-Pause!" loading="lazy">
+      </div>
+    </article>
+    <article class="row">
+      <div class="text">
+        <h3 class="px">Der Futterberg</h3>
+        <p>Was ihr am Tag schafft, wächst zu Tokis Futterberg: Reden mit Claude und Schaffen (Commits, grüne Tests) zählen je zur Hälfte. Gemessen wird an deinem eigenen Normal, nicht an anderen. Mittags frisst Toki sich einmal am Tag durch den Zwischenstand, zum Feierabend frisst er den Rest und fällt das Urteil: nicht satt, satt oder proppenvoll. Das Urteil gilt für den ganzen Tag, auch wenn das Mittagessen besser aussah. Vergisst du den Feierabend, urteilt Toki nachts allein und erzählt es dir am Morgen. Nach einem proppenvollen Tag bleibt ein Polster, das den nächsten Tag etwas abfedert. Ein Tag ohne Claude, Commits und grüne Tests ist frei: Streicheln am Wochenende macht daraus keinen Arbeitstag.</p>
+        <p>Hunger drückt die Laune: Die Laune liegt höchstens eine Stufe über dem Hunger. Nach einem „nicht satt“ startet Toki also schlechter gelaunt in den Tag und bringt weniger XP aus Tokens, bis er satt ist oder ein Leckerli bekommt. XP sinken dabei nie. Am M5Stick zeigt Home unter den Anzeigen den Berg mit fünf Segmenten (vier sind normal, das goldene fünfte ist über normal, ein goldener Rand steht fürs Polster) und die Leckerli-Dose mit drei Plätzen. Ist das Display des M5Stick aus, spielt die Essensszene beim Aufwachen, bis zu 30 Minuten später. <code>toki show</code> nennt Berg und Dose in Worten.</p>
+        <p>Leckerli gibt es für lokale Merges (<code>git merge</code>, auch Fast-Forward), höchstens 3 am Tag, und die Dose fasst 3. Gib eins im Pflege-Menü am M5Stick unter „Leckerli“ oder mit <code>/toki treat</code>. Es bringt Laune, aber keine Pflege-XP. Streicheln reagiert jedes Mal und zählt als Pflege, hebt die Laune aber nur einmal am Tag (der Tag beginnt um 4 Uhr).</p>
+      </div>
+      <div class="shots">
+        <img class="shot" src="img/food-de.png" width="405" height="720" alt="Home mit Futterberg und Leckerli-Dose unter den Anzeigen" loading="lazy">
+        <img class="shot" src="img/stuffed-de.png" width="405" height="720" alt="Toki nach dem Feierabend-Essen, proppenvoll" loading="lazy">
       </div>
     </article>
     <article class="row">
@@ -219,7 +231,7 @@ dt { font-size: 15px; }
     <article class="row">
       <div class="text">
         <h3 class="px">Und abends ist Schluss</h3>
-        <p><code>/toki eod</code> heißt Feierabend. Toki zählt kurz zusammen, was ihr geschafft habt, und macht die Augen zu. Du bitte auch.</p>
+        <p><code>/toki eod</code> heißt Feierabend. Toki futtert sich durch den Rest vom Berg und sagt sein Urteil: nicht satt, satt oder proppenvoll. Dann zählt er kurz zusammen, was ihr geschafft habt, und macht die Augen zu. Du bitte auch.</p>
       </div>
       <div class="shots">
         <img class="shot" src="img/eod-de.png" width="405" height="720" alt="Mochi schläft, darunter die Bilanz des Tages" loading="lazy">
@@ -249,9 +261,10 @@ dt { font-size: 15px; }
           <div><dt>/toki coffee</dt><dd>Kaffee für euch beide</dd></div>
           <div><dt>/toki wc</dt><dd>Klo-Pause</dd></div>
           <div><dt>/toki pet</dt><dd>Toki streicheln</dd></div>
+          <div><dt>/toki treat</dt><dd>Ein Leckerli aus der Dose, verdient mit Merges</dd></div>
           <div><dt>/toki break</dt><dd>Pause machen</dd></div>
-          <div><dt>/toki lunch</dt><dd>Mittagessen</dd></div>
-          <div><dt>/toki eod</dt><dd>Feierabend, mit Bilanz des Tages und 2.000 XP</dd></div>
+          <div><dt>/toki lunch</dt><dd>Mittag: Zwischenstand</dd></div>
+          <div><dt>/toki eod</dt><dd>Feierabend: Urteil und Bilanz, mit 2.000 XP</dd></div>
         </dl>
       </div>
       <div>
@@ -374,6 +387,18 @@ dt { font-size: 15px; }
     </article>
     <article class="row">
       <div class="text">
+        <h3 class="px">The food pile</h3>
+        <p>What you get done in a day grows into Toki’s food pile: talking with Claude and getting things done (commits, green tests) count half each. It’s measured against your own normal, not against anyone else. At lunch Toki eats his way through the interim state once a day; at home time he eats the rest and gives his verdict: not full, full or stuffed. The verdict counts for the whole day, even if lunch looked better. If you forget home time, Toki judges alone at night and tells you in the morning. After a stuffed day a cushion is left, which softens the next day a little. A day without Claude, commits and green tests is a day off: a stroke at the weekend doesn’t turn it into a work day.</p>
+        <p>Hunger drags the mood down: his mood is at most one level above his hunger. After a “not full” day Toki starts in a worse mood and earns less XP from tokens until he’s fed or gets a treat. XP never drop. On the device, Home shows the pile under the meters with five segments (four are normal, the golden fifth is above normal, a golden outline marks the cushion) and the treat jar with three slots. If the device’s display was off, the eating scene plays when it wakes, up to 30 minutes later. <code>toki show</code> names pile and jar in words.</p>
+        <p>Treats come from local merges (<code>git merge</code>, fast-forwards too), at most 3 a day, and the jar holds 3. Give one in the care menu on the device under “Treat”, or with <code>/toki treat</code>. It lifts his mood but gives no care XP. Petting reacts every time and counts as care, but lifts his mood only once a day (the day starts at 4 am).</p>
+      </div>
+      <div class="shots">
+        <img class="shot" src="img/food-en.png" width="405" height="720" alt="Home with the food pile and treat jar under the meters" loading="lazy">
+        <img class="shot" src="img/stuffed-en.png" width="405" height="720" alt="Toki after the end-of-day meal, stuffed" loading="lazy">
+      </div>
+    </article>
+    <article class="row">
+      <div class="text">
         <h3 class="px">He looks after you, too</h3>
         <p>Coffee, loo, lunch, a break: what’s good for Toki is good for his human. So here’s the deal: whenever you look after him, you get up for a moment too.</p>
         <p>His daily round shows what’s still missing today. That’s how a small animal gets a big human to take regular breaks.</p>
@@ -394,7 +419,7 @@ dt { font-size: 15px; }
     <article class="row">
       <div class="text">
         <h3 class="px">And then it’s home time</h3>
-        <p><code>/toki eod</code> means end of day. Toki adds up what the two of you got done and closes his eyes. You should, too.</p>
+        <p><code>/toki eod</code> means end of day. Toki eats his way through the rest of the pile and gives his verdict: not full, full or stuffed. Then he adds up what the two of you got done and closes his eyes. You should, too.</p>
       </div>
       <div class="shots">
         <img class="shot" src="img/eod-en.png" width="405" height="720" alt="Mochi is asleep; below is the summary of the day" loading="lazy">
@@ -424,9 +449,10 @@ dt { font-size: 15px; }
           <div><dt>/toki coffee</dt><dd>Coffee for you both</dd></div>
           <div><dt>/toki wc</dt><dd>Toilet break</dd></div>
           <div><dt>/toki pet</dt><dd>Pet Toki</dd></div>
+          <div><dt>/toki treat</dt><dd>A treat from the jar, earned with merges</dd></div>
           <div><dt>/toki break</dt><dd>Take a break</dd></div>
-          <div><dt>/toki lunch</dt><dd>Lunch</dd></div>
-          <div><dt>/toki eod</dt><dd>End of day, with a summary and 2,000 XP</dd></div>
+          <div><dt>/toki lunch</dt><dd>Lunch: interim state</dd></div>
+          <div><dt>/toki eod</dt><dd>End of day: verdict and summary, with 2,000 XP</dd></div>
         </dl>
       </div>
       <div>
